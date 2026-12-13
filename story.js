@@ -538,7 +538,7 @@ window.LONE_DATA={
         ]
       ],
       "clues": [
-        "The train arrives before the doors open.",
+        "The train arrives before the doors open. The doors open before they close.",
         "The doors close before departure.",
         "Each event occurs once."
       ],
