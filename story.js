@@ -980,6 +980,809 @@ window.LONE_DATA={
       "decision": null
     },
     {
+      "title": "The cabinet of borrowed objects",
+      "loc": "archive",
+      "speaker": "Ren",
+      "dialogue": [
+        [
+          "Narrator",
+          "The original catalogue has revealed a second register. It names objects instead of people. All five drawers have been left open, and every object is lying on a different shelf."
+        ],
+        [
+          "Ren",
+          "The museum's restore command depends on identifying these objects. If we assign them to the wrong owner, the records will look complete but still be false."
+        ],
+        [
+          "You",
+          "Why are the entries missing?"
+        ],
+        [
+          "Ren",
+          "I think the system tried to guess them from photographs. It kept getting the same two people mixed up. The original records use descriptions, not pictures."
+        ],
+        [
+          "Sae",
+          "The radio was mine. I can recognize a cracked frequency dial anywhere."
+        ],
+        [
+          "Mio",
+          "The station ticket belonged to me. But I don't remember owning anything else."
+        ],
+        [
+          "Yuna",
+          "My paintbrush has a blossom etched on the handle. Please don't call it a camera."
+        ],
+        [
+          "Iori",
+          "My notebook contains a map of the roots. Ren has the camera, so that should account for all five."
+        ],
+        [
+          "Narrator",
+          "You compare the object's descriptions against the catalogue. The machine waits for five distinct matches."
+        ]
+      ],
+      "clues": [
+        "The station ticket belongs to the archivist.",
+        "The camera belongs to the photographer; the frequency dial belongs to the radio operator.",
+        "The paintbrush belongs to the painter; the roots notebook belongs to the gardener."
+      ],
+      "puzzle": {
+        "type": "match",
+        "prompt": "Return each object to its verified owner.",
+        "items": [
+          "Mio",
+          "Ren",
+          "Sae",
+          "Yuna",
+          "Iori"
+        ],
+        "answer": [
+          "Mio",
+          "Ren",
+          "Sae",
+          "Yuna",
+          "Iori"
+        ],
+        "rows": [
+          "Station ticket",
+          "Camera",
+          "Radio",
+          "Paintbrush",
+          "Roots notebook"
+        ]
+      },
+      "reveal": "The drawers close in order. The museum acknowledges five independent identities. Ren says the next records should now be easier to trust.",
+      "decision": [
+        "Invite everyone to check their own drawer",
+        "Keep the drawers locked until the investigation ends"
+      ],
+      "decisionResult": [
+        "Ren: Good. It should be their decision what gets preserved.",
+        "Ren: I understand. We can open them once we know the originals are safe."
+      ]
+    },
+    {
+      "title": "The index with four missing digits",
+      "loc": "archive",
+      "speaker": "Yuna",
+      "dialogue": [
+        [
+          "Narrator",
+          "Behind the register is a filing index with four dark squares. Someone removed its digits, but the maintenance notes still describe the relationship between them."
+        ],
+        [
+          "Yuna",
+          "I think these are the numbers of the four catalogue pages that survived the first copying error."
+        ],
+        [
+          "You",
+          "Then the numbers should be unique."
+        ],
+        [
+          "Yuna",
+          "Yes. They describe a four-digit access code, not four page numbers. The old keeper wrote constraints to avoid leaving the code in a single record."
+        ],
+        [
+          "Narrator",
+          "The cabinet displays a tiny portrait of an unfamiliar person. It fades whenever you look directly at it."
+        ],
+        [
+          "Yuna",
+          "The keeper didn't want a portrait. They wanted the museum to preserve the town, not turn the keeper into another exhibit."
+        ],
+        [
+          "You",
+          "Let's leave the portrait alone and restore the code."
+        ],
+        [
+          "Narrator",
+          "You open the note and examine the four relationships."
+        ]
+      ],
+      "clues": [
+        "Four digits, all different. The first is twice the last.",
+        "The second is one greater than the last.",
+        "The third is the sum of the second and last. All four digits sum to 14."
+      ],
+      "puzzle": {
+        "type": "code",
+        "prompt": "Find the unique four-digit index code.",
+        "items": [],
+        "answer": "4352"
+      },
+      "reveal": "The code restores the keeper's original catalogue entry without inventing a name or portrait. The unfamiliar picture vanishes from the cabinet.",
+      "decision": null,
+      "decisionResult": null
+    },
+    {
+      "title": "When the lanterns go out",
+      "loc": "tower",
+      "speaker": "Ren",
+      "dialogue": [
+        [
+          "Narrator",
+          "Nine lanterns have been connected to a square panel. When you touch one, the lantern beside it sometimes changes too."
+        ],
+        [
+          "Ren",
+          "This is an old test circuit. It's not broken. Each switch affects itself and its orthogonal neighbours."
+        ],
+        [
+          "You",
+          "We need every lantern off?"
+        ],
+        [
+          "Ren",
+          "Yes. The tower uses this test before enabling the outdoor light system."
+        ],
+        [
+          "Sae",
+          "If you get stuck, reset the panel. The records won't be affected."
+        ],
+        [
+          "Narrator",
+          "The panel glows in the dim tower. None of the switches make a sound."
+        ],
+        [
+          "Ren",
+          "The town used to be full of small noises. I forgot how much I missed that."
+        ],
+        [
+          "Narrator",
+          "A faint click comes from behind the last row of lanterns."
+        ]
+      ],
+      "clues": [
+        "Touching a lantern toggles it and each directly adjacent lantern: above, below, left and right.",
+        "Diagonal neighbours never change.",
+        "Turn every lantern off. Reset is always available."
+      ],
+      "puzzle": {
+        "type": "lights",
+        "prompt": "Extinguish the 3 × 3 lantern circuit.",
+        "items": [],
+        "answer": [
+          0,
+          4,
+          8
+        ],
+        "size": 3,
+        "initial": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "reveal": "All nine lamps fade. For the first time, the tower stops trying to recreate sunset. Through the window, the sky is a quiet dark blue.",
+      "decision": null,
+      "decisionResult": null
+    },
+    {
+      "title": "The false recollection",
+      "loc": "waiting",
+      "speaker": "Mio",
+      "dialogue": [
+        [
+          "Narrator",
+          "Mio has been sitting beside the fourth chair. She has written four statements about the last evening before the loop began."
+        ],
+        [
+          "Mio",
+          "I can't tell which memories came from me and which came from the museum. I want to stop guessing."
+        ],
+        [
+          "You",
+          "We can compare them to the records."
+        ],
+        [
+          "Mio",
+          "I remember the Keeper leaving. I also remember them sitting here for every repeated evening. Those can't both be right."
+        ],
+        [
+          "Ren",
+          "The catalogue says the Keeper was outside the town before the simulation began. The archive hasn't recorded a return."
+        ],
+        [
+          "Mio",
+          "Then the memory of them sitting here must be something the loop added. I thought it was my own."
+        ],
+        [
+          "You",
+          "It doesn't mean your other memories are false."
+        ],
+        [
+          "Narrator",
+          "Mio folds the four statements into separate slips."
+        ]
+      ],
+      "clues": [
+        "A: Keeper was outside the museum when the loop began.",
+        "B: The loop began after the museum was completed.",
+        "C: Keeper remained physically inside throughout the loop.",
+        "D: A blank chair was preserved in the waiting room."
+      ],
+      "puzzle": {
+        "type": "pair",
+        "prompt": "Choose the two mutually exclusive recollections.",
+        "items": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": [
+          "A",
+          "C"
+        ]
+      },
+      "reveal": "Mio sets the false statement beside the original instead of throwing it away. Its label now reads: uncertain, not verified.",
+      "decision": [
+        "Keep both statements with their uncertainty labels",
+        "Keep only the verified statement"
+      ],
+      "decisionResult": [
+        "Mio: That feels right. A false memory can still tell us how the loop changed things.",
+        "Mio: Then I won't mistake it for a fact again."
+      ]
+    },
+    {
+      "title": "The floor beneath the garden",
+      "loc": "garden",
+      "speaker": "Iori",
+      "dialogue": [
+        [
+          "Narrator",
+          "The gardener leads you through a trapdoor beneath the tree. The old floor has four rows of numbered stone tiles."
+        ],
+        [
+          "Iori",
+          "The safe route is marked on a plan. The red tiles are unstable copies; they don't connect to the service corridor."
+        ],
+        [
+          "You",
+          "We need to cross from the first tile to the exit."
+        ],
+        [
+          "Iori",
+          "No diagonals. Every move is one step. If you return to an earlier tile, you have retraced the route and the lock won't accept it."
+        ],
+        [
+          "Narrator",
+          "The old plan has coordinates instead of arrows. A wet petal rests on the exit square."
+        ],
+        [
+          "Iori",
+          "I used to know every path in this garden. I never thought I would have to learn a path through its foundations."
+        ],
+        [
+          "Narrator",
+          "You kneel beside the panel and trace the route without stepping onto the stone."
+        ]
+      ],
+      "clues": [
+        "Start at A1 and finish at D4. Move one tile horizontally or vertically.",
+        "Blocked tiles: B1, B2, C3, D2.",
+        "Use the shortest valid route without revisiting a tile."
+      ],
+      "puzzle": {
+        "type": "path",
+        "prompt": "Trace the shortest stable route.",
+        "items": [],
+        "answer": null,
+        "size": 4,
+        "start": 0,
+        "end": 15,
+        "blocked": [
+          1,
+          5,
+          10,
+          7
+        ],
+        "solution": [
+          0,
+          4,
+          8,
+          12,
+          13,
+          14,
+          15
+        ],
+        "minLength": 7
+      },
+      "reveal": "The service lock opens. Iori marks the verified route on the roots notebook so nobody has to solve it a second time.",
+      "decision": null,
+      "decisionResult": null
+    },
+    {
+      "title": "The second hand",
+      "loc": "tower",
+      "speaker": "Ren",
+      "dialogue": [
+        [
+          "Narrator",
+          "At the bottom of the clock mechanism is a brass disc engraved with three hours. The time on the disc isn't the time on the tower."
+        ],
+        [
+          "Ren",
+          "It's the restore point. We need the minute when the museum first stopped collecting new records."
+        ],
+        [
+          "You",
+          "The log has three related times."
+        ],
+        [
+          "Ren",
+          "The first entry is 18:46. The second is nine minutes later. The restore point is seventeen minutes after the second."
+        ],
+        [
+          "Sae",
+          "The hour changes in the middle. Don't enter sixty-two minutes."
+        ],
+        [
+          "Narrator",
+          "The clock ticks once. A photograph slips through a gap in the mechanism."
+        ],
+        [
+          "Ren",
+          "I can't remember when I first noticed that the minutes were repeating. Maybe the archive can tell me."
+        ],
+        [
+          "Narrator",
+          "You examine the entries and enter the restore point in twenty-four-hour time."
+        ]
+      ],
+      "clues": [
+        "First entry: 18:46.",
+        "Second entry: 9 minutes after the first.",
+        "Restore point: 17 minutes after the second."
+      ],
+      "puzzle": {
+        "type": "code",
+        "prompt": "Enter the restore time (HHMM).",
+        "items": [],
+        "answer": "1912"
+      },
+      "reveal": "The restore point is accepted. The original clock record is labelled 19:12, two minutes before the station began repeating.",
+      "decision": null,
+      "decisionResult": null
+    },
+    {
+      "title": "Four photographs of the same evening",
+      "loc": "archive",
+      "speaker": "Ren",
+      "dialogue": [
+        [
+          "Narrator",
+          "Four negatives lie on a table beneath the newly restored clock. Their timestamps were detached from the images."
+        ],
+        [
+          "Ren",
+          "I can reconstruct them from the order of events. The gate opened, the radio began, the gallery closed, and the lanterns went out."
+        ],
+        [
+          "You",
+          "All four events have different times."
+        ],
+        [
+          "Ren",
+          "Yes. The gap between the gate and radio is five minutes. The gallery closed after the radio but before the lanterns."
+        ],
+        [
+          "Yuna",
+          "I remember closing the gallery. I can verify that it was before the lights went out."
+        ],
+        [
+          "Mio",
+          "I opened the gate. I had to wait until the train pulled in."
+        ],
+        [
+          "Narrator",
+          "The negatives have small initials where the time labels used to be."
+        ],
+        [
+          "Narrator",
+          "You sort the four times on the back of the catalogue."
+        ]
+      ],
+      "clues": [
+        "Available times: 18:50, 18:55, 19:02, 19:08.",
+        "Gate opened first; radio began five minutes after the gate.",
+        "Gallery closed before the lanterns went out and after the radio began."
+      ],
+      "puzzle": {
+        "type": "match",
+        "prompt": "Match the four events to their timestamps.",
+        "items": [
+          "18:50",
+          "18:55",
+          "19:02",
+          "19:08"
+        ],
+        "answer": [
+          "18:50",
+          "18:55",
+          "19:02",
+          "19:08"
+        ],
+        "rows": [
+          "Gate opened",
+          "Radio began",
+          "Gallery closed",
+          "Lanterns went out"
+        ]
+      },
+      "reveal": "The negatives regain their labels. Ren places them in a single envelope marked ORIGINAL EVENING.",
+      "decision": [
+        "Let Ren keep the photographs",
+        "Put the negatives in the public catalogue"
+      ],
+      "decisionResult": [
+        "Ren: I'll make sure the labels never change again.",
+        "Ren: I suppose a record is only useful if people can see it."
+      ]
+    },
+    {
+      "title": "A checksum for the garden",
+      "loc": "garden",
+      "speaker": "Iori",
+      "dialogue": [
+        [
+          "Narrator",
+          "The roots notebook includes six tags. Three are originals and three were made during the loop."
+        ],
+        [
+          "Iori",
+          "The keeper used two conditions: the number must be divisible by three, and its two digits must add to six."
+        ],
+        [
+          "You",
+          "A simple checksum."
+        ],
+        [
+          "Iori",
+          "Simple enough for someone maintaining a garden. Not simple enough for the old system, apparently. It kept preserving the wrong tags."
+        ],
+        [
+          "Narrator",
+          "The copied tags look newer than the originals. You don't trust the shine."
+        ],
+        [
+          "Iori",
+          "We could guess from the material, but the notes are more reliable."
+        ],
+        [
+          "Narrator",
+          "You place the six tags in front of the lock."
+        ]
+      ],
+      "clues": [
+        "Tag numbers: 12, 15, 24, 30, 33, 42.",
+        "Select only numbers divisible by 3.",
+        "Their decimal digits must add to 6."
+      ],
+      "puzzle": {
+        "type": "switches",
+        "prompt": "Select the original tag numbers.",
+        "items": [
+          "12",
+          "15",
+          "24",
+          "30",
+          "33",
+          "42"
+        ],
+        "answer": [
+          "15",
+          "24",
+          "33",
+          "42"
+        ]
+      },
+      "reveal": "The garden record is restored. Iori turns the new tags face down, leaving the originals visible.",
+      "decision": null,
+      "decisionResult": null
+    },
+    {
+      "title": "The order of colours",
+      "loc": "studio",
+      "speaker": "Yuna",
+      "dialogue": [
+        [
+          "Narrator",
+          "Six coloured tiles surround a frame. The painting underneath is intact, but its colour registration has been erased."
+        ],
+        [
+          "Yuna",
+          "I made a chart when we restored the lantern glass. It tells us the order without listing every colour directly."
+        ],
+        [
+          "You",
+          "Which tiles are first and last?"
+        ],
+        [
+          "Yuna",
+          "Ivory begins and ink ends. The four middle tiles have to satisfy the order in the chart."
+        ],
+        [
+          "Sae",
+          "The radio once described the same colours. I thought it was a signal, not a paint recipe."
+        ],
+        [
+          "Yuna",
+          "Maybe it was both. The keeper liked making backup records in unlikely places."
+        ],
+        [
+          "Narrator",
+          "You move the tiles around the empty border of the frame."
+        ],
+        [
+          "Yuna",
+          "I want to see the original colour of the town again. Not the copied sunset."
+        ]
+      ],
+      "clues": [
+        "Ivory is first and Ink is last.",
+        "Rose is immediately after Ivory. Lilac is immediately before Ink.",
+        "Amber comes before Jade."
+      ],
+      "puzzle": {
+        "type": "sequence",
+        "prompt": "Restore the unique colour registration order.",
+        "items": [
+          "Ink",
+          "Jade",
+          "Ivory",
+          "Lilac",
+          "Rose",
+          "Amber"
+        ],
+        "answer": [
+          "Ivory",
+          "Rose",
+          "Amber",
+          "Jade",
+          "Lilac",
+          "Ink"
+        ]
+      },
+      "reveal": "The frame lights up in its original colours. Yuna compares them with the lanterns outside and smiles.",
+      "decision": [
+        "Help Yuna paint the changing sky",
+        "Keep the restored palette in the archive"
+      ],
+      "decisionResult": [
+        "Yuna: Then we can paint something the museum hasn't copied yet.",
+        "Yuna: Good. The next painter can start from the real colours."
+      ]
+    },
+    {
+      "title": "A note hidden in the broadcast",
+      "loc": "radio",
+      "speaker": "Sae",
+      "dialogue": [
+        [
+          "Narrator",
+          "Sae has found a recording containing five syllables separated by pauses. The archive labels them as letters."
+        ],
+        [
+          "Sae",
+          "This is different from the offset we used before. The keeper wrote a note about shifting two places, not one."
+        ],
+        [
+          "You",
+          "What's the encoded word?"
+        ],
+        [
+          "Sae",
+          "VTWUV. The numbers on the dial match the letters if we shift backward by two."
+        ],
+        [
+          "You",
+          "The recording probably isn't a password. It may be an instruction."
+        ],
+        [
+          "Sae",
+          "The keeper didn't trust the museum's automatic classifications. They left notes for the people maintaining it."
+        ],
+        [
+          "Narrator",
+          "A distant voice repeats the letters slowly, as if expecting someone to write them down."
+        ],
+        [
+          "Sae",
+          "Let's restore the note. No guesses."
+        ]
+      ],
+      "clues": [
+        "Ciphertext: VTWUV.",
+        "Each encoded letter is shifted forward by two from the original.",
+        "Reverse the shift; V becomes T, T becomes R."
+      ],
+      "puzzle": {
+        "type": "code",
+        "prompt": "Decode the five-letter note.",
+        "items": [],
+        "answer": "TRUST"
+      },
+      "reveal": "The note reads TRUST. A second line appears: trust a verified record, and allow uncertainty where no record exists.",
+      "decision": null,
+      "decisionResult": null
+    },
+    {
+      "title": "The switches of the original evening",
+      "loc": "control",
+      "speaker": "Iori",
+      "dialogue": [
+        [
+          "Narrator",
+          "The service corridor ends at another grid, this time four rows and four columns. Every lamp indicates a copied event that must be disabled."
+        ],
+        [
+          "Iori",
+          "The old test circuit works like the one in the tower, but it has sixteen lamps. It is designed to be solved without touching the live archive."
+        ],
+        [
+          "Ren",
+          "We can compare the circuit before and after. Every action is reversible."
+        ],
+        [
+          "You",
+          "And we need every lamp off."
+        ],
+        [
+          "Iori",
+          "Exactly. If the pattern becomes too complicated, reset it. There is no time limit."
+        ],
+        [
+          "Sae",
+          "The real weather broadcast is still playing. The museum cannot change it now."
+        ],
+        [
+          "Narrator",
+          "A quiet light flickers on the backup panel. The original records remain protected."
+        ],
+        [
+          "Narrator",
+          "You focus on the lamps instead of the countdown that the old system keeps trying to display."
+        ]
+      ],
+      "clues": [
+        "Each tile toggles itself and its orthogonal neighbours.",
+        "Goal: all sixteen lights off. The original archive is separate.",
+        "Every move is reversible; you can reset the panel at any time."
+      ],
+      "puzzle": {
+        "type": "lights",
+        "prompt": "Resolve the 4 × 4 copy circuit.",
+        "items": [],
+        "answer": [
+          0,
+          5,
+          9,
+          15
+        ],
+        "size": 4,
+        "initial": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "reveal": "The copied-event panel is cleared. The engine is no longer able to overwrite the original records.",
+      "decision": null,
+      "decisionResult": null
+    },
+    {
+      "title": "The empty place in the catalogue",
+      "loc": "waiting",
+      "speaker": "Mio",
+      "dialogue": [
+        [
+          "Narrator",
+          "You return to the fourth chair. The museum's records are nearly complete, but the catalogue still has one blank entry."
+        ],
+        [
+          "Mio",
+          "It keeps asking us to name the person who sat there. Every time we leave it blank, the system marks the catalogue as incomplete."
+        ],
+        [
+          "You",
+          "The Keeper was outside the loop. We don't have a verified name."
+        ],
+        [
+          "Mio",
+          "Then an incomplete catalogue is the correct catalogue."
+        ],
+        [
+          "Ren",
+          "The camera can't produce a photograph of someone who wasn't there."
+        ],
+        [
+          "Sae",
+          "The radio can't record a voice that never spoke."
+        ],
+        [
+          "Yuna",
+          "And I can't paint a portrait of a person I don't remember."
+        ],
+        [
+          "Iori",
+          "The garden doesn't need a label on every empty stone."
+        ],
+        [
+          "Mio",
+          "So we should mark the entry as unknown. Not erase it, and not invent an answer."
+        ],
+        [
+          "Narrator",
+          "The terminal displays three possible labels. One would make the catalogue look complete. Another would destroy the uncertainty record."
+        ]
+      ],
+      "clues": [
+        "The Keeper's identity is not verified.",
+        "The catalogue must preserve the fact that the entry is uncertain.",
+        "Never replace an unknown fact with an invented one."
+      ],
+      "puzzle": {
+        "type": "select",
+        "prompt": "Choose the honest catalogue label.",
+        "items": [
+          "Assign a guessed name",
+          "Unknown — original record unavailable",
+          "Delete the entry"
+        ],
+        "answer": "Unknown — original record unavailable"
+      },
+      "reveal": "The catalogue accepts its first intentionally unresolved entry. The fourth chair no longer appears on the error list.",
+      "decision": [
+        "Leave the chair as it is",
+        "Move the empty chair into the archive"
+      ],
+      "decisionResult": [
+        "Mio: Let it stay. An empty place can be part of the real story.",
+        "Mio: Then it can be remembered without pretending someone is there."
+      ]
+    },
+    {
       "title": "The memory engine",
       "loc": "control",
       "speaker": "Iori",
