@@ -3,7 +3,7 @@ const {cast,chapters}=window.LONE_DATA, $=id=>document.getElementById(id), area=
 const STORE="lone.archive.v2";const locs={station:"Cherry station",archive:"The negatives archive",radio:"Radio room",studio:"Moonlight atelier",garden:"The reflected garden",waiting:"Waiting room",tower:"Silent clock tower",control:"Memory engine"};
 const defaults=()=>({version:2,settings:{art:null,marks:null,portraitMode:"3d",music:true,voice:false,motion:!matchMedia("(prefers-reduced-motion: reduce)").matches,volume:0.45},game:{started:false,chapter:0,phase:"dialogue",line:0,seen:[],solved:[],attempts:0,hints:0,choices:{},trust:0,ending:null,log:[],elapsed:0}});
 function load(){const d=defaults();try{const v=JSON.parse(localStorage.getItem(STORE)||"null");if(v&&v.version===2){d.settings={...d.settings,...v.settings};d.game={...d.game,...v.game};if(!Number.isInteger(d.game.chapter)||d.game.chapter<0||d.game.chapter>=chapters.length)d.game=defaults().game;}}catch{}return d}
-let state=load(),G=state.game,S=state.settings,screen="menu",returnScreen="menu",feedback="",selected=[],dial=null,entry="",lastTime=Date.now(),auto=false,timer=null,spokenKey="",saveWarning=false,importing=false;
+let state=load(),G=state.game,S=state.settings,screen="menu",returnScreen="menu",feedback="",selected=[],dial=null,entry="",board=null,assignments=[],route=[],lastTime=Date.now(),auto=false,timer=null,spokenKey="",saveWarning=false,importing=false;
 function save(){try{localStorage.setItem(STORE,JSON.stringify(state));saveWarning=false}catch{saveWarning=true}}
 function time(){let now=Date.now();if(screen==="play"&&!document.hidden)G.elapsed+=Math.min(60,Math.floor((now-lastTime)/1000));lastTime=now;save()}
 setInterval(time,15000);window.addEventListener("pagehide",time);
@@ -15,7 +15,7 @@ function header(t){return e("h2",t)}
 function nav(items){let d=e("div",null,"controls");items.forEach(([t,f])=>b(t,f,d));return d}
 function stopAuto(){auto=false;if(timer)clearTimeout(timer);timer=null}
 function go(s){time();stopAuto();screen=s;feedback="";Audio.cancelVoice();render()}
-function resetInput(){selected=[];dial=null;entry="";feedback=""}
+function resetInput(){selected=[];dial=null;entry="";board=null;assignments=[];route=[];feedback=""}
 function changePhase(v){G.phase=v;resetInput();save();render()}
 function chapter(){return chapters[G.chapter]}
 function newGame(){state.game=defaults().game;G=state.game;G.started=true;resetInput();go("play")}
@@ -27,24 +27,42 @@ if(G.line<c.dialogue.length-1){G.line++;save();render()}else{stopAuto();changePh
 }
 function nextChapter(){if(G.chapter===chapters.length-1){changePhase("final");return}G.chapter++;G.line=0;G.seen=[];changePhase("dialogue")}
 function checkAnswer(p,a){
+ if(p.type==="lights")return Array.isArray(a)&&a.length===p.size*p.size&&a.every(v=>v===0);
+ if(p.type==="path"){if(!Array.isArray(a)||a.length!==p.minLength||a[0]!==p.start||a.at(-1)!==p.end||new Set(a).size!==a.length)return false;return a.every((v,i)=>v>=0&&v<p.size*p.size&&!p.blocked.includes(v)&&(!i||Math.abs(Math.floor(v/p.size)-Math.floor(a[i-1]/p.size))+Math.abs(v%p.size-a[i-1]%p.size)===1))}
+ if(p.type==="match")return Array.isArray(a)&&a.length===p.answer.length&&a.every((v,i)=>v===p.answer[i]);
  if(p.type==="sequence")return Array.isArray(a)&&a.length===p.answer.length&&a.every((v,i)=>v===p.answer[i]);
  if(p.type==="pair"||p.type==="switches")return Array.isArray(a)&&a.length===p.answer.length&&new Set(a).size===a.length&&a.every(v=>p.answer.includes(v));
  if(p.type==="dial")return Number(a)===p.answer;
  return String(a).trim().toUpperCase()===String(p.answer).toUpperCase()
 }
 function submit(a){let p=chapter().puzzle;if(checkAnswer(p,a)){if(!G.solved.includes(G.chapter))G.solved.push(G.chapter);record("Archive",chapter().reveal);Audio.chime(true);changePhase("reveal")}else{G.attempts++;feedback="The reconstruction conflicts with the evidence. Review the records and try again.";Audio.chime(false);save();render()}}
-function hint(){G.hints++;let p=chapter().puzzle,cl=chapter().clues;feedback=G.hints%3===0?"Hint: "+(Array.isArray(p.answer)?p.answer.join(" → "):String(p.answer)):"Hint: "+cl[Math.min(cl.length-1,G.hints%cl.length)];save();render()}
+function hint(){G.hints++;let p=chapter().puzzle,cl=chapter().clues;
+ let coord=i=>String.fromCharCode(65+i%p.size)+(Math.floor(i/p.size)+1),solution=p.type==="lights"?"Reset, then toggle "+p.answer.map(coord).join(", "):p.type==="path"?p.solution.map(coord).join(" → "):p.type==="match"?p.rows.map((v,i)=>v+" → "+p.answer[i]).join("; "):Array.isArray(p.answer)?p.answer.join(" → "):String(p.answer);
+ feedback=G.hints%3===0?"Hint: "+solution:"Hint: "+cl[Math.min(cl.length-1,G.hints%cl.length)];save();render()}
 function renderPuzzle(p){
  header(p.prompt);let clueBox=e("details",null,"record");e("summary","Review all evidence",null,clueBox);chapter().clues.forEach(v=>e("div",v,"clue",clueBox));if(feedback){clueBox.open=true;paragraph(feedback,"feedback")}
  if(p.type==="code"){const input=e("input",null,"code");input.value=entry;input.placeholder="Enter answer";input.maxLength=48;input.autocomplete="off";input.spellcheck=false;input.setAttribute("aria-label","Puzzle answer");input.oninput=()=>entry=input.value;input.onkeydown=ev=>{if(ev.key==="Enter")submit(entry)};nav([["Submit",()=>submit(entry)],["Hint",hint]])}
  else if(p.type==="dial"){if(dial===null)dial=p.items[0];let val=e("div",dial+" MHz","frequency");let input=e("input",null,"dial");input.type="range";input.min=p.items[0];input.max=p.items[1];input.step=1;input.value=dial;input.setAttribute("aria-label","Radio frequency");input.oninput=()=>{dial=Number(input.value);val.textContent=dial+" MHz";Audio.preview(100+dial*2)};nav([["Tune −",()=>{dial=Math.max(p.items[0],dial-1);render()}],["Tune +",()=>{dial=Math.min(p.items[1],dial+1);render()}],["Lock",()=>submit(dial)],["Hint",hint]])}
+ else if(p.type==="match"){
+ if(assignments.length!==p.rows.length)assignments=Array(p.rows.length).fill("");
+ let box=e("div",null,"matchboard");p.rows.forEach((label,i)=>{let row=e("div",null,"matchrow",box);e("label",label,null,row);let select=e("select",null,"matchselect",row);select.setAttribute("aria-label","Match "+label);let first=e("option","Choose…",null,select);first.value="";p.items.forEach(v=>{let o=e("option",v,null,select);o.value=v});select.value=assignments[i];select.onchange=()=>{assignments[i]=select.value;render()}});
+ let n=nav([["Clear",()=>{assignments=[];render()}],["Verify",()=>submit([...assignments])],["Hint",hint]]);n.children[1].disabled=assignments.some(v=>!v)
+ }
+ else if(p.type==="lights"){
+ if(!board)board=[...p.initial];let d=e("div",null,"puzzlegrid");d.style.gridTemplateColumns="repeat("+p.size+",1fr)";for(let i=0;i<board.length;i++){let coord=String.fromCharCode(65+i%p.size)+(Math.floor(i/p.size)+1);let x=b((board[i]?"✿ ":"○ ")+coord,()=>{let r=Math.floor(i/p.size),c=i%p.size;for(let [y,z] of [[r,c],[r-1,c],[r+1,c],[r,c-1],[r,c+1]])if(y>=0&&y<p.size&&z>=0&&z<p.size)board[y*p.size+z]^=1;render()},d,"lamp "+(board[i]?"lit":"unlit"));x.setAttribute("aria-label",coord+(board[i]?" on":" off"))}
+ paragraph(board.filter(Boolean).length+" lights remaining","notice");nav([["Reset",()=>{board=[...p.initial];render()}],["Verify",()=>submit([...board])],["Hint",hint]])
+ }
+ else if(p.type==="path"){
+ if(!route.length)route=[p.start];let d=e("div",null,"puzzlegrid");d.style.gridTemplateColumns="repeat("+p.size+",1fr)";for(let i=0;i<p.size*p.size;i++){let coord=String.fromCharCode(65+i%p.size)+(Math.floor(i/p.size)+1),v=route.at(-1),near=Math.abs(Math.floor(v/p.size)-Math.floor(i/p.size))+Math.abs(v%p.size-i%p.size)===1,blocked=p.blocked.includes(i),inRoute=route.includes(i);let x=b((blocked?"× ":i===p.start?"S ":i===p.end?"E ":inRoute?"✓ ":"")+coord,()=>{if(near&&!blocked&&!inRoute&&v!==p.end){route.push(i);render()}},d,"pathcell "+(blocked?"blocked":inRoute?"chosen":i===p.end?"exit":""));x.disabled=blocked||inRoute||!near||v===p.end}
+ paragraph("Steps: "+(route.length-1)+" · Shortest possible: "+(p.minLength-1),"notice");let n=nav([["Undo",()=>{if(route.length>1)route.pop();render()}],["Reset",()=>{route=[p.start];render()}],["Verify",()=>submit([...route])],["Hint",hint]]);n.children[2].disabled=route.at(-1)!==p.end
+ }
  else if(p.type==="select"||p.type==="tone"){let d=e("div",null,"tiles");p.items.forEach(x=>{if(p.type==="tone"){let q=e("div",null,"record",d);b("▶ "+x,()=>Audio.preview({Low:220,Mid:330,High:440}[x]),q);b("Select "+x,()=>submit(x),q)}else b(x,()=>submit(x),d)});nav([["Hint",hint]])}
  else{let seq=p.type==="sequence",slots=e("div",null,"slots");if(seq){for(let i=0;i<p.answer.length;i++)e("span",selected[i]||"◇","slot",slots)}else e("span",selected.length+" selected","notice",slots);
  const d=e("div",null,"tiles");p.items.forEach(x=>{let chosen=!seq&&selected.includes(x);b((chosen?"✓ ":"")+x,()=>{if(seq){if(selected.length<p.answer.length)selected.push(x)}else if(selected.includes(x))selected=selected.filter(v=>v!==x);else if(p.type!=="pair"||selected.length<2)selected.push(x);render()},d,chosen?"selected":"")});
  let n=nav([[seq?"Undo":"Clear",()=>{if(seq)selected.pop();else selected=[];render()}],["Check",()=>submit([...selected])],["Hint",hint]]);n.children[1].disabled=seq||p.type==="pair"?selected.length!==p.answer.length:!selected.length;
  }
 }
-function decision(i){G.choices[G.chapter]=i;G.trust+=i===0?1:0;record("You",chapter().decision[i]);nextChapter()}
+function decision(i){G.choices[G.chapter]=i;G.trust+=i===0?1:0;record("You",chapter().decision[i]);changePhase("response")}
 const endings={
 dawn:["First morning","You close the loop without closing the archive. The gate opens to a real sunrise. Mio steps onto the platform, Ren records the changing light, Sae listens to the weather, Yuna opens a fresh sketchbook, and Iori watches the petals fall. Nobody asks the museum to repeat a day. The blank chair stays blank."],
 archive:["The archivist","You preserve the originals and release the residents, but leave the station as a memorial. The museum is no longer a machine for repeating the past. Mio places the last ticket in a glass case. On its label she writes: tomorrow was not a copy."],
@@ -54,7 +72,7 @@ true:["The unscripted dawn","The records and the relationships you built have su
 function finish(v){G.ending=v;record("Archive",endings[v][0]);save();go("ending")}
 function render(){
 area.replaceChildren();area.className=screen==="menu"||screen==="ending"?"center":"";
-const c=chapter(),p=c.puzzle;const speaking=screen==="play"&&G.phase==="dialogue"?c.dialogue[G.line][0]:screen==="play"&&["reveal","decision","final"].includes(G.phase)?c.speaker:null;
+const c=chapter(),p=c.puzzle;const speaking=screen==="play"&&G.phase==="dialogue"?c.dialogue[G.line][0]:screen==="play"&&["reveal","decision","response","final"].includes(G.phase)?c.speaker:null;
 $("counter").textContent=screen==="play"?"CH "+String(G.chapter+1).padStart(2,"0")+" / "+chapters.length:"MEMORY MUSEUM";
 $("progress").style.width=100*G.solved.length/chapters.length+"%";
 $("location").textContent=screen==="play"?locs[c.loc].toUpperCase():"LONE  /  19:14";
@@ -64,7 +82,7 @@ if(screen==="menu"){
  e("div","✿","titleflower");e("div","L O N E  ·  T H E  L A S T  A R C H I V E","meta");
  if(!S.art){header("Choose an art style");const d=e("div",null,"selectArt");for(const [v,txt] of [["8-bit","8-bit"],["illustrated","Illustrated"]]){let z=b("",()=>{S.art=v;save();render()},d);let sample=e("canvas",null,"sample "+(v==="8-bit"?"pixel":""),z);sample.width=320;sample.height=160;Art.sample(sample,v);e("span",txt,null,z)}paragraph("Can change anytime in Settings.","notice")}
  else if(S.marks===null){header("Choose your horror visuals");list([["Blood / stylised red stains",()=>{S.marks=true;save();render()}],["No blood",()=>{S.marks=false;save();render()}]]);paragraph("Only non-graphic environmental red marks. Can change anytime in Settings.","notice")}
- else{e("h1","The Last Archive");paragraph("A town that remembers everything except tomorrow.");list([...(G.started&&!G.ending?[["Continue story",()=>go("play"),"primary"]]:[]),...(G.ending?[["View ending",()=>go("ending")],["Revisit final choice",()=>{G.ending=null;G.chapter=chapters.length-1;G.phase="final";go("play")}]]:[]),["New story",()=>{if(!G.started||confirm("Start again and replace the existing story save?"))newGame()}],["Settings",()=>{returnScreen="menu";go("settings")}],["Credits",()=>go("credits")]]);paragraph("24 chapters · 7 puzzle systems · 5 residents · 4 endings","notice")}
+ else{e("h1","The Last Archive");paragraph("A town that remembers everything except tomorrow.");list([...(G.started&&!G.ending?[["Continue story",()=>go("play"),"primary"]]:[]),...(G.ending?[["View ending",()=>go("ending")],["Revisit final choice",()=>{G.ending=null;G.chapter=chapters.length-1;G.phase="final";go("play")}]]:[]),["New story",()=>{if(!G.started||confirm("Start again and replace the existing story save?"))newGame()}],["Settings",()=>{returnScreen="menu";go("settings")}],["Credits",()=>go("credits")]]);paragraph(chapters.length+" chapters · 10 puzzle systems · 5 residents · 4 endings","notice")}
  }else if(screen==="settings"){
  header("Settings");list([["Art style: "+(S.art==="8-bit"?"8-bit":"Illustrated"),()=>{S.art=S.art==="8-bit"?"illustrated":"8-bit";save();render()}],["Speaking portraits: "+(S.portraitMode==="3d"?"3D bust":"Illustrated depth portrait"),()=>{S.portraitMode=S.portraitMode==="3d"?"relief":"3d";save();render()}],["Red stains: "+(S.marks?"On":"Off"),()=>{S.marks=!S.marks;save();render()}],["Music: "+(S.music?"On":"Off"),()=>{S.music=!S.music;save();render()}],["Voice: "+(S.voice?"On":"Off"),()=>{S.voice=!S.voice;Audio.cancelVoice();save();render()}],["Motion and rain: "+(S.motion?"On":"Off"),()=>{S.motion=!S.motion;save();render()}]]);
  e("label","Volume","notice");let v=e("input",null,"volume");v.type="range";v.min=0;v.max=1;v.step=.05;v.value=S.volume;v.setAttribute("aria-label","Volume");v.oninput=()=>{S.volume=Number(v.value);Audio.sync(G.chapter,false,S);save()};
@@ -87,7 +105,8 @@ if(screen==="menu"){
  else if(G.phase==="puzzle")renderPuzzle(p);
  else if(G.phase==="reveal"){e("div","✿  RECORD VERIFIED","speaker");paragraph(c.reveal,"dialogue");b(c.decision?"Respond →":G.chapter===chapters.length-1?"Final control →":"Next chapter →",()=>c.decision?changePhase("decision"):nextChapter(),area,"primary")}
  else if(G.phase==="decision"){header("What do you do?");list(c.decision.map((v,i)=>[v,()=>decision(i)]))}
- else if(G.phase==="final"){header("The final instruction");paragraph("Every record is verified. The museum no longer needs to repeat the day.");list([["Release the town",()=>finish("dawn")],["Preserve the memorial archive",()=>finish("archive")],["Keep the loop running",()=>finish("loop")],...(G.trust>=5&&G.solved.length===chapters.length?[["Let the residents choose",()=>finish("true"),"primary"]]:[])]);paragraph("Your earlier decisions determine whether the fourth choice is available.","notice")}
+ else if(G.phase==="response"){let i=G.choices[G.chapter];e("div",c.speaker,"speaker");paragraph(c.decisionResult?.[i]|| (i===0?"Thank you. I'll remember what you chose.":"I understand. Let's make sure the records are safe."),"dialogue");b("Next chapter →",nextChapter,area,"primary")}
+ else if(G.phase==="final"){header("The final instruction");paragraph("Every record is verified. The museum no longer needs to repeat the day.");list([["Release the town",()=>finish("dawn")],["Preserve the memorial archive",()=>finish("archive")],["Keep the loop running",()=>finish("loop")],...(G.trust>=8&&G.solved.length===chapters.length?[["Let the residents choose",()=>finish("true"),"primary"]]:[])]);paragraph("Your earlier decisions determine whether the fourth choice is available.","notice")}
  nav([["Archive",()=>go("journal")],["History",()=>go("log")],["Map",()=>go("map")],["Save / menu",()=>go("menu")]])
  }
  if(saveWarning)paragraph("Local storage is unavailable; progress may not survive closing the browser.","feedback");save()
