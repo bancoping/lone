@@ -1454,7 +1454,7 @@ window.LONE_DATA={
       "dialogue": [
         [
           "Narrator",
-          "The roots notebook includes six tags. Three are originals and three were made during the loop."
+          "The roots notebook includes six tags. Some are originals and the rest were made during the loop."
         ],
         [
           "Iori",
