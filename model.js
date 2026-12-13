@@ -7,8 +7,8 @@ function mesh(name,mood){
  const a=window.LONE_DATA.cast[name],faces=[];
  function tri(v,c){let n=norm(cross(sub(v[1],v[0]),sub(v[2],v[0])));faces.push({v,n,c:hex(c)})}
  function ell(x,y,z,rx,ry,rz,c,angle=0,nu=16,nv=10,lo=0,hi=pi){
-  let pts=[];for(let j=0;j<=nv;j++){let t=lo+(hi-lo)*j/nv;for(let i=0;i<=nu;i++){let u=i*2*pi/nu,p=rotZ([rx*Math.sin(t)*Math.cos(u),ry*Math.cos(t),rz*Math.sin(t)*Math.sin(u)],angle);pts.push([x+p[0],y+p[1],z+p[2]])}}
-  for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){let k=j*(nu+1)+i,v=[pts[k],pts[k+nu+1],pts[k+nu+2],pts[k+1]];tri([v[0],v[1],v[2]],c);tri([v[0],v[2],v[3]],c)}
+  nu=Math.max(8,Math.round(nu*.78));nv=Math.max(5,Math.round(nv*.8));let pts=[];for(let j=0;j<=nv;j++){let t=lo+(hi-lo)*j/nv;for(let i=0;i<=nu;i++){let u=i*2*pi/nu,p=rotZ([rx*Math.sin(t)*Math.cos(u),ry*Math.cos(t),rz*Math.sin(t)*Math.sin(u)],angle);pts.push([x+p[0],y+p[1],z+p[2]])}}
+  for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){let k=j*(nu+1)+i,v=[pts[k],pts[k+nu+1],pts[k+nu+2],pts[k+1]];tri([v[0],v[2],v[1]],c);tri([v[0],v[3],v[2]],c)}
  }
  function box(x,y,z,w,h,d,c){let v=[];for(let a of [-1,1])for(let b of [-1,1])for(let f of [-1,1])v.push([x+a*w/2,y+b*h/2,z+f*d/2]);for(let q of [[0,2,3,1],[4,5,7,6],[0,1,5,4],[2,6,7,3],[0,4,6,2],[1,3,7,5]]){tri([v[q[0]],v[q[1]],v[q[2]]],c);tri([v[q[0]],v[q[2]],v[q[3]]],c)}}
  let long=["Mio","Sae","Yuna"].includes(name);
